@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Environment & Local Data
+.env
+data/
+reports/*.html
+!reports/.gitkeep
+*.db
+*.sqlite3
+*.log
+
+# OS
+.DS_Store

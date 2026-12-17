@@ -1,0 +1,13 @@
+# macOS local crontab configuration for Linux Log Analyzer & Auto-Triage Tool
+# Install with: crontab cron/crontab.macos
+# Note: On macOS, grant /usr/sbin/cron Full Disk Access in System Settings -> Privacy & Security.
+
+SHELL=/bin/bash
+PATH=/opt/homebrew/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PROJECT_DIR=/Users/Dell/Documents/antigravity/linux-log-analyzer
+
+# Every 15 minutes: collect CPU/mem/disk/service health + incrementally parse logs & auto-triage
+*/15 * * * * cd "$PROJECT_DIR" && ./scripts/run_pipeline.sh >> "$PROJECT_DIR/data/cron.log" 2>&1
+
+# Daily at 05:00 AM: generate daily HTML health & trend report
+0 5 * * * cd "$PROJECT_DIR" && ./scripts/run_pipeline.sh --report >> "$PROJECT_DIR/data/cron.log" 2>&1

@@ -1,0 +1,7 @@
+Dec 18 00:05:14 ubuntu-prod sshd[4101]: Accepted publickey for ubuntu from 10.0.2.15 port 55100 ssh2
+Dec 18 00:11:01 ubuntu-prod sshd[4201]: Failed password for invalid user admin from 198.51.100.24 port 44110 ssh2
+Dec 18 00:11:03 ubuntu-prod sshd[4202]: Failed password for invalid user admin from 198.51.100.24 port 44112 ssh2
+Dec 18 00:11:05 ubuntu-prod sshd[4203]: Failed password for root from 198.51.100.24 port 44114 ssh2
+Dec 18 00:11:07 ubuntu-prod sshd[4204]: Failed password for root from 198.51.100.24 port 44116 ssh2
+Dec 18 00:11:09 ubuntu-prod sshd[4205]: Failed password for invalid user oracle from 198.51.100.24 port 44118 ssh2
+Dec 18 00:18:30 ubuntu-prod sudo: pam_unix(sudo:auth): authentication failure; logname=ubuntu uid=1000 euid=0 tty=/dev/pts/0 ruser=ubuntu rhost=  user=ubuntu

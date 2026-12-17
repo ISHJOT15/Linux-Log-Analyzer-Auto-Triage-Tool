@@ -1,0 +1,6 @@
+Dec 18 00:10:02 ubuntu-prod systemd[1]: Started Daily apt download activities.
+Dec 18 00:15:11 ubuntu-prod kernel: [44120.112004] EXT4-fs error (device nvme0n1p1): ext4_find_entry:1456: inode #819201: comm worker: reading directory lblock 0
+Dec 18 00:22:45 ubuntu-prod systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE
+Dec 18 00:22:45 ubuntu-prod systemd[1]: nginx.service: Failed with result 'exit-code'.
+Dec 18 00:35:09 ubuntu-prod kernel: [45318.900112] Out of memory: Killed process 3910 (java) total-vm:4194304kB, anon-rss:3620112kB
+Dec 18 00:40:00 ubuntu-prod CRON[7812]: (root) CMD (/opt/linux-log-analyzer/scripts/run_pipeline.sh)

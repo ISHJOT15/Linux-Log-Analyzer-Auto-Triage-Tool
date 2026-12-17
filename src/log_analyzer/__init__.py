@@ -1,0 +1,3 @@
+"""Linux Log Analyzer & Auto-Triage Tool."""
+
+__version__ = "0.1.0"

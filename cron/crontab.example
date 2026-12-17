@@ -1,0 +1,12 @@
+# Example Ubuntu crontab configuration for Linux Log Analyzer & Auto-Triage Tool
+# Install with: crontab cron/crontab.example (adjust PROJECT_DIR to your repo path)
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PROJECT_DIR=/opt/linux-log-analyzer
+
+# Every 15 minutes: collect CPU/mem/disk/service health + incrementally parse logs & auto-triage
+*/15 * * * * cd "$PROJECT_DIR" && ./scripts/run_pipeline.sh >> /var/log/log_analyzer_cron.log 2>&1
+
+# Daily at 05:00 AM: generate daily HTML health & trend report
+0 5 * * * cd "$PROJECT_DIR" && ./scripts/run_pipeline.sh --report >> /var/log/log_analyzer_cron.log 2>&1

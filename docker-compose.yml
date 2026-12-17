@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: log_user
+      POSTGRES_PASSWORD: log_password
+      POSTGRES_DB: log_analyzer
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U log_user -d log_analyzer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  analyzer:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://log_user:log_password@postgres:5432/log_analyzer
+      MONITORED_SERVICES: python3,cron
+      SYSLOG_PATH: sample_logs/syslog.sample
+      AUTH_LOG_PATH: sample_logs/auth.log.sample
+      APP_LOG_PATH: sample_logs/app.log.sample
+      REPORT_DIR: reports
+    volumes:
+      - ./reports:/app/reports
+      - ./sample_logs:/app/sample_logs
+
+volumes:
+  pg_data:

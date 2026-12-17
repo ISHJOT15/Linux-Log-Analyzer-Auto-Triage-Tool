@@ -1,0 +1,5 @@
+2026-12-18 00:08:12,004 INFO [api.server] Worker pool initialized with 8 threads
+2026-12-18 00:14:29,511 WARNING [cache.redis] Latency spike detected: 420ms on GET session:9941
+2026-12-18 00:19:44,882 ERROR [orders.service] Database query failed: deadlock detected on table orders
+2026-12-18 00:25:10,109 CRITICAL [worker.jobs] Unhandled exception in payment_sync: MemoryError
+2026-12-18 00:31:02,330 ERROR [auth.oauth] Upstream identity provider returned HTTP 503
